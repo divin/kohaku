@@ -1,6 +1,14 @@
 # Kohaku
 
-**Kohaku (琥珀, *amber*) is a small design-system library** — Sass tokens and component patterns shared by the Zola-based frontends in this project family (divingavran.com, guai, koku, tana, tenkatsu). It keeps their web UIs looking like one family: warm surfaces, ink text, and a single ember (terracotta) accent, in three switchable themes. The full design philosophy and token reference live in [DESIGN.md](DESIGN.md).
+**Kohaku (琥珀, *amber*) is a small design-system library** — Sass tokens and component patterns shared by the Zola-based frontends in this project family. It keeps their web UIs looking like one family: warm surfaces, ink text, and a single ember (terracotta) accent, in three switchable themes. The full design philosophy and token reference live in [DESIGN.md](DESIGN.md).
+
+## 🏠 Projects using kohaku
+
+- [divingavran.com](https://github.com/divin/divingavran) — personal website
+- [guai](https://github.com/divin/guai) — health tracker (dashboard + project website)
+- [koku](https://github.com/divin/koku) — self-hosted time tracker
+- [tana](https://github.com/divin/tana) — Jellyfin watch-history tracker
+- [tenkatsu](https://github.com/divin/tenkatsu) — local-LLM proofreading tool
 
 - `sass/` — the library: `_tokens.scss` (three themes as CSS custom properties), `_reset.scss` (minimal reset), `_base.scss` (typography, page skeleton, accessibility helpers), `_components.scss` (buttons, form fields, cards, badges, alerts), and `kohaku.scss` (the entrypoint projects `@use`)
 - `demo/` — a static demo page showing every token and component in all three themes, with a live theme switcher
