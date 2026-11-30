@@ -4,6 +4,14 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Kohaku — design tokens &amp; components</title>
+        <script>
+            // Pre-paint theme restore: apply the stored theme before the
+            // stylesheet renders so a reload never flashes the default.
+            try {
+                const stored = localStorage.getItem("kohaku-theme");
+                if (stored) document.documentElement.dataset.theme = stored;
+            } catch {}
+        </script>
         <link rel="stylesheet" href="kohaku.css" />
         <style>
             /* Demo-only chrome (theme switcher). Not part of the library. */
@@ -34,6 +42,10 @@
             }
             .swatch code {
                 font-size: var(--text-xs);
+            }
+            .demo-theme-switcher button[aria-pressed="true"] {
+                background: var(--accent-soft);
+                border-color: var(--accent);
             }
         </style>
     </head>
@@ -186,13 +198,6 @@
             <button class="button button--ghost" data-set-theme="coal" type="button">Coal</button>
         </div>
 
-        <script>
-            document.querySelectorAll("[data-set-theme]").forEach((button) => {
-                button.addEventListener("click", () => {
-                    document.documentElement.dataset.theme =
-                        button.dataset.setTheme;
-                });
-            });
-        </script>
+        <script src="../scripts/theme-switch.js"></script>
     </body>
 </html>

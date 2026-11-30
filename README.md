@@ -65,6 +65,31 @@ koku and tenkatsu have no git remote (local-only repos); their submodule URLs ar
 git submodule add https://github.com/divin/kohaku.git <sass-root>/kohaku
 ```
 
+### Theme switcher
+
+`scripts/theme-switch.js` ships as-is (no build step). Copy it into the
+project's static dir and:
+
+1. Add the **pre-paint restore** to `<head>` (before the stylesheet) so a
+   reload never flashes the default theme:
+
+   ```html
+   <script>
+     try {
+       const stored = localStorage.getItem("kohaku-theme");
+       if (stored) document.documentElement.dataset.theme = stored;
+     } catch {}
+   </script>
+   ```
+
+2. Add switcher controls — either buttons with `data-set-theme="<theme>"`
+   or a `<select data-set-theme>` whose option values are theme names.
+3. Include the script with `<script defer src="...theme-switch.js"></script>`;
+   it restores the stored theme, wires the controls, and marks the active
+   one (`aria-pressed` on buttons, value on selects).
+
+The chosen theme persists under the `kohaku-theme` localStorage key.
+
 ## 🧪 Development
 
 ```sh

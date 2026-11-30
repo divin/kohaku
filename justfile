@@ -23,9 +23,9 @@ test: build
     grep -q -- '--color-scheme: dark' demo/kohaku.css
     echo "Token sanity checks passed"
 
-# Serve the demo locally.
+# Serve the demo locally (from the repo root so /scripts/theme-switch.js resolves).
 run: build
-    python3 -m http.server 8000 --directory demo
+    python3 -m http.server 8000
 
 # Format shell scripts.
 fmt:
