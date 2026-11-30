@@ -10,12 +10,32 @@ Shared design tokens & component patterns for the Zola-based frontends
 - `demo/` — a static demo page showing every token and component in all three
   themes
 
-## Vendor into a project
+## Vendoring plan (not yet active)
 
-```sh
-# from the project root, e.g. ~/Documents/Projects/tana/frontend
-git submodule add ../../kohaku.git sass/kohaku
-```
+Status: **kohaku is not yet published.** The agreed mechanism is git
+submodules, to be set up after the repo is pushed to GitHub.
+
+Order of operations when publishing:
+
+1. Create `github.com/divin/kohaku` and push this repo.
+2. In each project, add the submodule **inside the Zola root's sass dir**
+   (paths differ per project):
+
+   | Project | Zola root | Submodule path |
+   |---|---|---|
+   | divingavran | `.` | `sass/kohaku` |
+   | guai | `web` | `web/sass/kohaku` |
+   | koku | `frontend` | `frontend/sass/kohaku` |
+   | tana | `frontend` | `frontend/sass/kohaku` |
+   | tenkatsu | `site` | `site/sass/kohaku` |
+
+3. tenkatsu must `git init` (and ideally get a remote) before step 2;
+   koku needs a remote too, but only for publishing itself — the submodule
+   URL is absolute, so it works either way.
+4. Until the submodule exists, nothing in the five projects has been
+   migrated. No vendored copies are in place.
+
+### Usage after vendoring
 
 then in `sass/main.scss`:
 
