@@ -32,37 +32,38 @@ just run    # builds demo/kohaku.css and serves demo/ on http://localhost:8000
 
 ## 🔌 Using it in a project
 
-Projects vendor this repository and load it in their Sass entrypoint:
+Projects vendor this repository as a **git submodule** inside the Zola root's `sass` dir and load it in their Sass entrypoint. Because import paths are relative to the project's Sass root, the module sits at `<sass-root>/kohaku` and the library inside it at `kohaku/sass/`:
 
 ```scss
-@use "kohaku/kohaku"; // tokens (3 themes) + reset + base + components
+@use "kohaku/sass/kohaku"; // tokens (3 themes) + reset + base + components
 ```
 
 Or, if a project keeps its own base styles and only wants the themes:
 
 ```scss
-@use "kohaku/tokens";
+@use "kohaku/sass/tokens";
 ```
 
-## 📦 Vendoring plan (not yet active)
+## 📦 Vendoring status (active)
 
-Status: **kohaku is not yet published.** The agreed mechanism is git submodules, to be set up after the repo is pushed to GitHub.
+Kohaku is published and vendored into all five frontends; all five are migrated to the tokens.
 
-Order of operations when publishing:
+| Project | Submodule path | Default theme |
+|---|---|---|
+| divingavran | `sass/kohaku` | `coal` |
+| guai | `web/sass/kohaku` | `dusk` |
+| koku | `frontend/sass/kohaku` | `dusk` |
+| tana | `frontend/sass/kohaku` | `coal` (user-switchable) |
+| tenkatsu | `site/sass/kohaku` | `paper` |
 
-1. Create `github.com/divin/kohaku` and push this repo.
-2. In each project, add the submodule **inside the Zola root's sass dir** (paths differ per project):
+koku and tenkatsu have no git remote (local-only repos); their submodule URLs are absolute, so they still resolve.
 
-   | Project | Zola root | Submodule path |
-   |---|---|---|
-   | divingavran | `.` | `sass/kohaku` |
-   | guai | `web` | `web/sass/kohaku` |
-   | koku | `frontend` | `frontend/sass/kohaku` |
-   | tana | `frontend` | `frontend/sass/kohaku` |
-   | tenkatsu | `site` | `site/sass/kohaku` |
+### Adding it to another project
 
-3. tenkatsu must `git init` (and ideally get a remote) before step 2; koku needs a remote too, but only for publishing itself — the submodule URL is absolute, so it works either way.
-4. Until the submodule exists, nothing in the five projects has been migrated. No vendored copies are in place.
+```sh
+# from the repo root; <sass-root> = the Zola root's sass directory
+git submodule add https://github.com/divin/kohaku.git <sass-root>/kohaku
+```
 
 ## 🧪 Development
 
