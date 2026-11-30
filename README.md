@@ -75,4 +75,4 @@ just run      # serve demo/ on http://localhost:8000
 
 ## 📄 License
 
-[MIT](LICENSE).
+Licensed under the [GNU Affero General Public License v3.0](LICENSE), like the projects it is vendored into.
