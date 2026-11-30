@@ -1,0 +1,176 @@
+// Kohaku design tokens.
+//
+// Kohaku (琥珀, "amber") is the shared design language for the Zola-based
+// frontends: warm neutral surfaces, ink text, and a single ember (terracotta)
+// accent, luminance-shifted per theme.
+//
+// Three standard themes, selected with <html data-theme="...">:
+//   paper - warm light (tenkatsu's palette, the default)
+//   dusk  - the warm mid-dark between paper and coal
+//   coal  - deep warm dark (divingavran's palette)
+//
+// Rules:
+//   - Components must never use raw hex colors; only these semantic tokens.
+//   - The accent is a single hue family; hover/active are luminance steps.
+
+@use "sass:map";
+
+// ---------------------------------------------------------------------------
+// Theme definitions
+// ---------------------------------------------------------------------------
+
+$themes: (
+    "paper": (
+        "color-scheme": light,
+
+        // Surfaces
+        "bg": #faf7f2,
+        "surface": #ffffff,
+        "border": #e2dcd3,
+
+        // Text
+        "ink": #2b2b2b,
+        "muted": #6f6a63,
+
+        // Ember accent
+        "accent": #b4552d,
+        "accent-hover": #9a4824,
+        "accent-active": #833e22,
+        "accent-contrast": #ffffff,
+        "accent-soft": #f3e3da,
+
+        // Status
+        "ok": #3d7a4f,
+        "error": #a33a2a,
+        "warn": #8a6a1f,
+
+        // Controls & focus
+        "control-border": #c9c1b4,
+        "control-hover": #f0ebe2,
+        "focus-ring": #bd8c29,
+    ),
+    "dusk": (
+        "color-scheme": dark,
+
+        // Surfaces
+        "bg": #282320,
+        "surface": #332d29,
+        "border": #4a413b,
+
+        // Text
+        "ink": #e8e2da,
+        "muted": #a29890,
+
+        // Ember accent
+        "accent": #e86a38,
+        "accent-hover": #f27c4c,
+        "accent-active": #d55c2c,
+        "accent-contrast": #1c110a,
+        "accent-soft": #3a2b22,
+
+        // Status
+        "ok": #6fbf82,
+        "error": #e0665a,
+        "warn": #d9a441,
+
+        // Controls & focus
+        "control-border": #554b44,
+        "control-hover": #3d3630,
+        "focus-ring": #f2c879,
+    ),
+    "coal": (
+        "color-scheme": dark,
+
+        // Surfaces
+        "bg": #242121,
+        "surface": #3f3d3d,
+        "border": #57524e,
+
+        // Text
+        "ink": #e6e1df,
+        "muted": #9c9593,
+
+        // Ember accent
+        "accent": #f05a28,
+        "accent-hover": #ff7447,
+        "accent-active": #d94d20,
+        "accent-contrast": #241210,
+        "accent-soft": #3a271e,
+
+        // Status
+        "ok": #7cb87a,
+        "error": #e0665a,
+        "warn": #d9a441,
+
+        // Controls & focus
+        "control-border": #5f5a56,
+        "control-hover": #4a4643,
+        "focus-ring": #f2c879,
+    ),
+);
+
+// The theme used when <html> carries no data-theme attribute.
+$default-theme: "paper";
+
+// ---------------------------------------------------------------------------
+// Token emission
+// ---------------------------------------------------------------------------
+
+// Emit the default theme on :root so a page renders correctly even if the
+// data-theme attribute is missing.
+@each $token-name, $token-value in map.get($themes, $default-theme) {
+    :root {
+        --#{$token-name}: #{$token-value};
+    }
+}
+
+// Emit every theme on its matching attribute selector.
+@each $theme-name, $theme-tokens in $themes {
+    html[data-theme="#{$theme-name}"] {
+        @each $token-name, $token-value in $theme-tokens {
+            --#{$token-name}: #{$token-value};
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Non-color tokens (theme-independent)
+// ---------------------------------------------------------------------------
+
+:root {
+    // Typography
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
+    // Font used for headings/display; override per project (e.g. serif for an
+    // editorial feel).
+    --font-display: var(--font-sans);
+    // Font used for body text.
+    --font-body: var(--font-sans);
+
+    // Type scale
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: clamp(1.6rem, 3vw + 1rem, 2.25rem);
+    --text-2xl: clamp(2rem, 5vw + 1rem, 3.5rem);
+
+    // Spacing scale (4px base)
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    // Radii
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 9999px;
+
+    // Elevation
+    --shadow: 0 0.25rem 1rem rgb(0 0 0 / 12%);
+}

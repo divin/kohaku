@@ -1,0 +1,134 @@
+// Base element styles for kohaku consumers: typography, the standard page
+// skeleton, focus states, and accessibility helpers.
+//
+// Expected skeleton (used by all projects):
+//   <html data-theme="...">
+//     <body>
+//       <div class="page">
+//         <a class="skip-link" href="#main-content">Skip to main content</a>
+//         <header class="site-header">…</header>
+//         <main id="main-content">…</main>
+//         <footer class="site-footer">…</footer>
+//       </div>
+//     </body>
+//   </html>
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: var(--text-xl);
+}
+
+h2 {
+    font-size: var(--text-lg);
+}
+
+h3 {
+    font-size: var(--text-md);
+}
+
+p {
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+        text-decoration: underline;
+    }
+}
+
+::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+}
+
+// Visible, consistent keyboard focus everywhere.
+:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Page skeleton
+// ---------------------------------------------------------------------------
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: var(--space-6) var(--space-4);
+}
+
+.site-header {
+    padding: var(--space-5) var(--space-4) var(--space-3);
+}
+
+.site-footer {
+    padding: var(--space-5) var(--space-4);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-align: center;
+}
+
+// ---------------------------------------------------------------------------
+// Accessibility helpers
+// ---------------------------------------------------------------------------
+
+// Hidden until focused; jumps keyboard users past the navigation.
+.skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: calc(-1 * var(--space-8));
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    z-index: 100;
+
+    &:focus {
+        top: var(--space-2);
+    }
+}
+
+// Visually hidden but available to screen readers.
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+// Text color helpers.
+.muted {
+    color: var(--muted);
+}

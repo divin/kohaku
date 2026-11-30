@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Kohaku — design tokens &amp; components</title>
+        <link rel="stylesheet" href="kohaku.css" />
+        <style>
+            /* Demo-only chrome (theme switcher). Not part of the library. */
+            .demo-theme-switcher {
+                position: fixed;
+                right: 1rem;
+                top: 1rem;
+                z-index: 10;
+                display: flex;
+                gap: 0.25rem;
+            }
+            .demo-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+                gap: var(--space-5);
+            }
+            .swatch-row {
+                display: flex;
+                align-items: center;
+                gap: var(--space-3);
+            }
+            .swatch {
+                width: 2.5rem;
+                height: 2.5rem;
+                border-radius: var(--radius-md);
+                border: 1px solid var(--border);
+                flex-shrink: 0;
+            }
+            .swatch code {
+                font-size: var(--text-xs);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page">
+            <a class="skip-link" href="#main-content">Skip to main content</a>
+
+            <header class="site-header">
+                <h1>Kohaku <span class="badge">琥珀 · amber</span></h1>
+                <p class="muted">
+                    Shared design tokens &amp; component patterns — warm
+                    surfaces, ink text, one ember accent.
+                </p>
+            </header>
+
+            <main id="main-content">
+                <section aria-labelledby="themes-heading">
+                    <h2 id="themes-heading">Themes</h2>
+                    <p class="muted">
+                        Three standard themes on
+                        <code>&lt;html data-theme&gt;</code>. Try the switcher
+                        in the corner — every element below reacts.
+                    </p>
+                </section>
+
+                <section aria-labelledby="tokens-heading">
+                    <h2 id="tokens-heading">Tokens</h2>
+                    <div class="demo-grid">
+                        <div class="card">
+                            <h3 class="card-title">Surfaces</h3>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--bg)"></div>
+                                <code>--bg</code>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--surface)"></div>
+                                <code>--surface</code>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--border)"></div>
+                                <code>--border</code>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Ink</h3>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--ink)"></div>
+                                <code>--ink</code>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--muted)"></div>
+                                <code>--muted</code>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Ember</h3>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--accent)"></div>
+                                <code>--accent</code>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--accent-hover)"></div>
+                                <code>--accent-hover</code>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--accent-soft)"></div>
+                                <code>--accent-soft</code>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Status</h3>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--ok)"></div>
+                                <code>--ok</code>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--error)"></div>
+                                <code>--error</code>
+                            </div>
+                            <div class="swatch-row">
+                                <div class="swatch" style="background: var(--warn)"></div>
+                                <code>--warn</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="components-heading">
+                    <h2 id="components-heading">Components</h2>
+                    <div class="demo-grid">
+                        <div class="card">
+                            <h3 class="card-title">Buttons</h3>
+                            <button class="button button--primary" type="button">
+                                Primary
+                            </button>
+                            <button class="button button--ghost" type="button">
+                                Ghost
+                            </button>
+                            <button class="button button--primary" type="button" disabled>
+                                Disabled
+                            </button>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Fields</h3>
+                            <label class="field">
+                                Text
+                                <input class="input" type="text" placeholder="Placeholder…" />
+                            </label>
+                            <label class="field">
+                                Select
+                                <select class="select">
+                                    <option>Option one</option>
+                                    <option>Option two</option>
+                                </select>
+                            </label>
+                            <label class="field">
+                                Textarea
+                                <textarea class="textarea" placeholder="Type here…"></textarea>
+                            </label>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Badges &amp; alerts</h3>
+                            <p>
+                                <span class="badge">badge</span>
+                            </p>
+                            <p class="alert alert--error">Something went wrong.</p>
+                            <p class="alert alert--ok">All good.</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Type</h3>
+                            <p style="font-family: var(--font-serif); font-size: var(--text-lg)">
+                                Serif display (tenkatsu mode)
+                            </p>
+                            <p>The quick brown fox jumps over the lazy dog.</p>
+                            <p class="muted">Muted secondary text.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer">
+                Kohaku design library · vendored into each project's
+                <code>sass/</code>
+            </footer>
+        </div>
+
+        <div class="demo-theme-switcher" role="group" aria-label="Theme">
+            <button class="button button--ghost" data-set-theme="paper" type="button">Paper</button>
+            <button class="button button--ghost" data-set-theme="dusk" type="button">Dusk</button>
+            <button class="button button--ghost" data-set-theme="coal" type="button">Coal</button>
+        </div>
+
+        <script>
+            document.querySelectorAll("[data-set-theme]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    document.documentElement.dataset.theme =
+                        button.dataset.setTheme;
+                });
+            });
+        </script>
+    </body>
+</html>

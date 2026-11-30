@@ -1,0 +1,15 @@
+// Kohaku entrypoint. Projects vendor this directory and do:
+//
+//   @use "kohaku/kohaku";
+//
+// That pulls in tokens (the three themes as CSS custom properties), the
+// reset, base element styles, and component patterns.
+//
+// To load only the tokens (e.g. when a project keeps its own base styles):
+//
+//   @use "kohaku/tokens";
+
+@use "tokens";
+@use "reset";
+@use "base";
+@use "components";
