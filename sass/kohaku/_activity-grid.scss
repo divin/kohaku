@@ -24,10 +24,43 @@
 // ---------------------------------------------------------------------------
 // Grid
 // ---------------------------------------------------------------------------
+// Full markup for a labelled heatmap:
+//
+//   <div class="activity-scroll">
+//     <div class="activity-grid activity-months">
+//       <span class="activity-month-label" style="grid-column: span 4">…</span>
+//     </div>
+//     <div class="activity-body">
+//       <div class="activity-days">
+//         <span class="activity-day-label">…</span> ×7
+//       </div>
+//       <div class="activity-grid">…cells…</div>
+//     </div>
+//     <div class="activity-legend">…</div>
+//   </div>
+//
+// The month row reuses .activity-grid mechanics; JS sets the span per label
+// (grid-column: span N) because it is data, not styling.
 
 .activity-scroll {
     overflow-x: auto;
     padding-block-end: var(--space-2);
+}
+
+.activity-months {
+    margin-block-end: var(--activity-gap);
+}
+
+.activity-body {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--activity-gap);
+}
+
+.activity-days {
+    display: flex;
+    flex-direction: column;
+    gap: var(--activity-gap);
 }
 
 .activity-grid {
@@ -126,8 +159,11 @@
 // Labels
 // ---------------------------------------------------------------------------
 
+// Label boxes match the cell size so they line up with the grid rows.
 .activity-month-label,
 .activity-day-label {
     font-size: var(--text-sm);
     color: var(--muted);
+    height: var(--space-4);
+    line-height: var(--space-4);
 }

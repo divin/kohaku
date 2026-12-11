@@ -7,6 +7,12 @@
         <img class="brand-mark" src="{{ config.extra.kohaku_brand_mark }}" alt="" width="20" height="20">
       {%- endif -%}
       <span class="brand-name">{{ config.title }}</span>
+      {#- Optional page-level subtitle: set `subtitle` at the top level of a
+          page template ({% set subtitle = "…" %}) — Tera includes see the
+          calling template's context. Blocks inside an include are NOT part
+          of the extends chain, so a per-page subtitle must go through a
+          variable, not a block override. -#}
+      {%- if subtitle %}<span class="subtitle">{{ subtitle }}</span>{% endif -%}
     {%- endblock brand -%}
   </a>
   {%- if config.extra.kohaku_nav -%}

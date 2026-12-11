@@ -752,6 +752,22 @@ section[id] {
   padding-block-end: var(--space-2);
 }
 
+.activity-months {
+  margin-block-end: var(--activity-gap);
+}
+
+.activity-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--activity-gap);
+}
+
+.activity-days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--activity-gap);
+}
+
 .activity-grid {
   display: grid;
   grid-auto-flow: column;
@@ -833,4 +849,6 @@ section[id] {
 .activity-day-label {
   font-size: var(--text-sm);
   color: var(--muted);
+  height: var(--space-4);
+  line-height: var(--space-4);
 }
