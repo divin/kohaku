@@ -103,6 +103,18 @@ Reusable widgets are Tera v2 **components**, registered globally:
 
 See `templates/components.html` for the full list.
 
+**Per-page subtitle in the header:** the site header renders an optional
+`subtitle` next to the brand name. Tera v2 allows only
+`extends`/`block`/`component` at a child template's top level, so set it
+inside the `head_extra` block (which renders before the header include):
+
+```html
+{% block head_extra %}
+  {% set subtitle = "time tracker" %}
+  …
+{% endblock head_extra %}
+```
+
 ### Theme switcher
 
 Shipped and wired by the theme: `static/scripts/theme-switch.js` plus the
