@@ -13,7 +13,9 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{% endblock description %}">
   <meta name="theme-color" content="#f5f0e8">
-  <link rel="icon" href="{{ get_url(path='static/favicons/favicon.svg', trailing_slash=false) | default(value='/static/favicons/favicon.svg') }}">
+  {#- Same overridable favicon block as base.html; default path is
+     /favicon.svg so an app shipping static/favicon.svg needs no override. -#}
+  {%- block favicon %}<link rel="icon" href="{{ get_url(path='favicon.svg', trailing_slash=false) | default(value='/favicon.svg') }}">{% endblock favicon %}
   <script>
     // Apply the persisted theme before first paint to avoid a flash.
     try {

@@ -128,14 +128,12 @@ the `kohaku-theme` localStorage key.
 | Project | Submodule path | Default theme |
 |---|---|---|
 | divingavran | `themes/kohaku` | `coal` (fixed) |
-| guai | `web/themes/kohaku`, `frontend/themes/kohaku` | `dusk` |
-| koku | `frontend/themes/kohaku` | `dusk` |
+| guai | `web/themes/kohaku` (`paper`), `frontend/themes/kohaku` (`dusk`) | — |
+| koku | `frontend/themes/kohaku` | `coal` |
 | tana | `frontend/themes/kohaku` | `coal` (user-switchable) |
 | tenkatsu | `site/themes/kohaku` | `paper` |
 | shuukatsu | `frontend/themes/kohaku` | `dusk` |
 | sagashi | `frontend/themes/kohaku` | `dusk` |
-
-koku and tenkatsu have no git remote (local-only repos); their submodule URLs are absolute, so they still resolve.
 
 ### Adding it to another project
 
