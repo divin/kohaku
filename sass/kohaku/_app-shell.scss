@@ -87,6 +87,8 @@
     right: 0;
     z-index: 50;
     display: flex;
+    // Spread the tabs evenly across the bar (labels alone would clump left).
+    justify-content: space-around;
     background: var(--surface);
     border-top: 1px solid var(--border);
     // Extra bottom padding clears the mobile browser's safe area.
