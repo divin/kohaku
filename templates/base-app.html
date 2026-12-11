@@ -1,0 +1,63 @@
+{#- Kohaku app-shell base: the SPA dashboard chrome (topbar + bottom nav),
+    the alternative to base.html for hash-routed single-page dashboards
+    (e.g. guai/frontend). No site header/footer; the .app-shell wrapper
+    gives main bottom clearance for the fixed nav.
+
+    Blocks: head_extra, title, description, topbar, bottom_nav, content.
+    Nav items may carry an `icon` (FontAwesome class) for the bottom nav. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{% endblock description %}">
+  <meta name="theme-color" content="#f5f0e8">
+  <link rel="icon" href="{{ get_url(path='static/favicons/favicon.svg', trailing_slash=false) | default(value='/static/favicons/favicon.svg') }}">
+  <script>
+    // Apply the persisted theme before first paint to avoid a flash.
+    try {
+      var t = localStorage.getItem("kohaku-theme");
+      if (t) { document.documentElement.setAttribute("data-theme", t); }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="{{ get_url(path='/kohaku/kohaku.css') }}">
+  {% if config.extra.kohaku_fontawesome %}
+  <link rel="stylesheet" href="{{ get_url(path='/kohaku/fontawesome.css') }}">
+  {% endif %}
+  {% block head_extra %}{% endblock head_extra %}
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      {%- block topbar -%}
+        <a class="brand" href="/"><span class="brand-name">{{ config.title }}</span></a>
+        {%- if config.extra.kohaku_nav -%}
+        <nav class="nav" aria-label="Main">
+          {%- for item in config.extra.kohaku_nav %}
+            <a href="{{ item.path }}"{% if page is defined and item.path == page.url %} aria-current="page"{% endif %}>{{ item.name }}</a>
+          {%- endfor %}
+        </nav>
+        {%- endif %}
+        <div class="theme-field">
+          {% include "components/theme-switch.html" %}
+        </div>
+      {%- endblock topbar -%}
+    </header>
+    <main id="main-content">
+      {% block content %}{% endblock content %}
+    </main>
+    {%- block bottom_nav -%}
+    <nav class="bottom-nav" aria-label="Sections">
+      {%- for item in config.extra.kohaku_nav %}
+        <a href="{{ item.path }}"{% if page is defined and item.path == page.url %} class="active" aria-current="page"{% endif %}>
+          {%- if item.icon %}<span class="bi" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>{% endif -%}
+          {{ item.name }}
+        </a>
+      {%- endfor %}
+    </nav>
+    {%- endblock bottom_nav -%}
+  </div>
+  <script src="{{ get_url(path='/scripts/theme-switch.js') }}"></script>
+</body>
+</html>
