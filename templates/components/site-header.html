@@ -1,7 +1,10 @@
 {# Kohaku site chrome: header with brand, optional nav, and the theme switcher.
    Nav comes from zola.toml: [extra] kohaku_nav = [{ name = "Status", path = "/status/" }] #}
 <header class="site-header">
-  <a class="brand" href="{{ get_url(path='/', trailing_slash=false) | default(value='/') }}">
+  {#- Brand always links to the site root. Do NOT use get_url(path='/'):
+      with base_url = "/" (the self-hosted default) it renders an empty
+      href and the default filter does not apply to empty strings. -#}
+  <a class="brand" href="/">
     {%- block brand -%}
       {%- if config.extra.kohaku_brand_mark -%}
         <img class="brand-mark" src="{{ config.extra.kohaku_brand_mark }}" alt="" width="20" height="20">
