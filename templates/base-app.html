@@ -34,7 +34,9 @@
   <div class="app-shell">
     <header class="topbar">
       {%- block topbar -%}
+        {%- if not config.extra.kohaku_hide_brand -%}
         <a class="brand" href="/"><span class="brand-name">{{ config.title }}</span></a>
+        {%- endif -%}
         {%- if config.extra.kohaku_nav -%}
         <nav class="nav" aria-label="Main">
           {%- for item in config.extra.kohaku_nav %}

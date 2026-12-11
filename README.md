@@ -91,7 +91,8 @@ Apps keep **no `base.html` of their own**; page templates extend the theme's:
 
 Chrome can be overridden block-by-block (`header`, `footer`, `head_extra`,
 `title`, `description`, `favicon`) and disabled via
-`kohaku_hide_header` / `kohaku_hide_footer` (SPA dashboards using the
+`kohaku_hide_brand
+  kohaku_hide_header` / `kohaku_hide_footer` (SPA dashboards using the
 `.topbar`/`.bottom-nav` app shell do this).
 
 Reusable widgets are Tera v2 **components**, registered globally:
