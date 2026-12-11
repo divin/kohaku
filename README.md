@@ -135,6 +135,23 @@ New projects should start from the updated
 [`project-page-template`](https://github.com/divin/project-page-template),
 which already carries the canonical skeleton.
 
+## 🏷 Versioning
+
+Kohaku follows [semver](https://semver.org/): **patch** for fixes, **minor**
+for new components/tokens (backwards compatible), **major** for breaking
+renames or removals. The `version` in `theme.toml` and the git tag move
+together; app submodules pin commits (not tags), so bump deliberately and
+update app pins when you want them to track a release.
+
+```sh
+# release flow
+# 1. bump the version in theme.toml
+# 2. sanity-check and tag
+just test
+git commit -am "chore: release vX.Y.Z"
+git tag -a vX.Y.Z && git push --follow-tags
+```
+
 ## 🧪 Development
 
 ```sh
