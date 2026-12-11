@@ -28,7 +28,8 @@
   {%- if config.extra.kohaku_nav -%}
   <nav class="site-nav" aria-label="Main">
     {%- for item in config.extra.kohaku_nav -%}
-    <a href="{{ item.path | default(value=item.url) }}"{% if page is defined and item.path | default(value=item.url) == page.path %} aria-current="page"{% endif %}>{{ item.name }}</a>
+    {%- set item_url = item.path | default(value=item.url) -%}
+    <a href="{{ item_url }}"{% if (page is defined and item_url == page.path) or (section is defined and item_url == section.path) %} aria-current="page"{% endif %}>{{ item.name }}</a>
     {%- endfor -%}
   </nav>
   {%- endif -%}
