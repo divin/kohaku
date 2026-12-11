@@ -13,6 +13,12 @@
             } catch {}
         </script>
         <link rel="stylesheet" href="kohaku.css" />
+        <style>
+            /* Demo-local layout rhythm only — not part of the library. */
+            section + section {
+                margin-block-start: var(--space-6);
+            }
+        </style>
     </head>
     <body>
         <div class="page">
@@ -34,11 +40,11 @@
                     <span class="brand-name">Kohaku</span>
                 </a>
                 <nav class="site-nav" aria-label="Sections">
-                    <a href="#buttons" aria-current="page">Buttons</a>
-                    <a href="#forms">Forms</a>
-                    <a href="#tabs">Tabs</a>
-                    <a href="#states">States</a>
-                    <a href="#activity">Activity</a>
+                    <a href="#buttons-heading" aria-current="page">Buttons</a>
+                    <a href="#forms-heading">Forms</a>
+                    <a href="#tabs-heading">Tabs</a>
+                    <a href="#states-heading">States</a>
+                    <a href="#activity-heading">Activity</a>
                 </nav>
                 <label class="theme-field">
                     <span class="visually-hidden">Theme</span>
@@ -173,10 +179,10 @@
                 <section aria-labelledby="tabs-heading">
                     <h2 id="tabs-heading">Tabs</h2>
                     <nav class="tabs">
-                        <a class="tab tab--active" href="#tabs">Overview</a>
-                        <a class="tab" href="#tabs">History</a>
+                        <a class="tab tab--active" href="#tabs-heading">Overview</a>
+                        <a class="tab" href="#tabs-heading">History</a>
                         <span class="tabs-separator" aria-hidden="true"></span>
-                        <a class="tab" href="#tabs">Settings</a>
+                        <a class="tab" href="#tabs-heading">Settings</a>
                     </nav>
                 </section>
 

@@ -22,6 +22,19 @@
             color: var(--accent);
         }
     }
+
+    // The theme switcher (or any trailing control) anchors to the far end of
+    // the chrome; brand and nav stay packed to the start.
+    .theme-field {
+        margin-inline-start: auto;
+    }
+}
+
+// Anchor targets inside the page need headroom so the browser does not land
+// them flush against the header.
+h2[id],
+section[id] {
+    scroll-margin-top: var(--space-4);
 }
 
 .brand {
