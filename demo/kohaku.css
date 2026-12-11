@@ -761,8 +761,7 @@ section[id] {
 
 .activity-months {
   margin-block-end: var(--activity-gap);
-  grid-template-rows: none;
-  grid-auto-rows: var(--space-4);
+  grid-template-rows: var(--space-4);
 }
 
 .activity-body {
@@ -783,6 +782,10 @@ section[id] {
   grid-template-rows: repeat(7, var(--space-4));
   gap: var(--activity-gap);
   justify-content: start;
+}
+
+.activity-grid.activity-months {
+  grid-template-rows: var(--space-4);
 }
 
 .activity-cell {

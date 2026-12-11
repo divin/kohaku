@@ -49,10 +49,10 @@
 
 .activity-months {
     margin-block-end: var(--activity-gap);
-    // One horizontal row of labels — .activity-grid's 7-row template is
-    // for the day cells, not the month row.
-    grid-template-rows: none;
-    grid-auto-rows: var(--space-4);
+    // Exactly one row: with column flow and no explicit row, labels would
+    // stack into implicit rows down the first column instead of spreading
+    // horizontally across their week-column spans.
+    grid-template-rows: var(--space-4);
 }
 
 .activity-body {
@@ -76,6 +76,14 @@
     // container (justify-content: normal behaves as stretch in grid); the
     // week columns must pack tightly to the left instead.
     justify-content: start;
+}
+
+// Month-label row: exactly one row. Declared after .activity-grid and
+// with higher specificity so it wins the cascade; with column flow and
+// no explicit row, labels would stack into implicit rows down the first
+// column instead of spreading horizontally.
+.activity-grid.activity-months {
+    grid-template-rows: var(--space-4);
 }
 
 .activity-cell {
