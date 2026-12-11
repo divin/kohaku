@@ -481,13 +481,23 @@ section[id] {
   vertical-align: text-bottom;
 }
 
+.brand .subtitle {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space-1);
   font-size: var(--text-sm);
 }
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
 }
@@ -496,8 +506,8 @@ section[id] {
 }
 .site-nav a:is([aria-current=page], .active) {
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .page-header {

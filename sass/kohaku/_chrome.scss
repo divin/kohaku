@@ -54,13 +54,27 @@ section[id] {
     vertical-align: text-bottom;
 }
 
+// Per-page qualifier next to the wordmark: must not compete with it
+// (without this it inherits .brand's bold display font and reads as a
+// second app name). Scoped to .brand — the standalone .subtitle in a
+// page-header keeps its own sizing.
+.brand .subtitle {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--muted);
+}
+
 .site-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-1);
     font-size: var(--text-sm);
 
     a {
+        display: inline-flex;
+        align-items: center;
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-sm);
         color: var(--muted);
         text-decoration: none;
 
@@ -68,11 +82,13 @@ section[id] {
             color: var(--ink);
         }
 
-        // The current page: marked by aria-current or a legacy .active class.
+        // The current page: a selected pill, in the button language
+        // (surface + hairline inset ring, no layout shift vs. inactive).
+        // Marked by aria-current or a legacy .active class.
         &:is([aria-current="page"], .active) {
             color: var(--ink);
-            text-decoration: underline;
-            text-underline-offset: 0.25em;
+            background: var(--surface);
+            box-shadow: inset 0 0 0 1px var(--border);
         }
     }
 }
