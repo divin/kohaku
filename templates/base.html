@@ -27,10 +27,13 @@
   </script>
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   {%- block favicon %}<link rel="icon" href="{{ get_url(path='favicon.svg', trailing_slash=false) }}">{% endblock favicon %}
-  <link rel="stylesheet" href="/kohaku/kohaku.css">
-  {% if config.extra.kohaku_fontawesome %}<link rel="stylesheet" href="/kohaku/fontawesome.css">{% endif %}
+  {#- Asset links: get_url for subpath deploys (GitHub Pages); with
+      base_url = "/" get_url already returns root-relative paths (only
+      get_url(path='/') yields ""), so the defaults are a safety net. -#}
+  <link rel="stylesheet" href="{{ get_url(path='/kohaku/kohaku.css') | default(value='/kohaku/kohaku.css') }}">
+  {% if config.extra.kohaku_fontawesome %}<link rel="stylesheet" href="{{ get_url(path='/kohaku/fontawesome.css') | default(value='/kohaku/fontawesome.css') }}">{% endif %}
   {% block head_extra %}{% endblock head_extra %}
-  <script defer src="/scripts/theme-switch.js"></script>
+  <script defer src="{{ get_url(path='/scripts/theme-switch.js') | default(value='/scripts/theme-switch.js') }}"></script>
 </head>
 <body>
   <div class="page">
