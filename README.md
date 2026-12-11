@@ -146,10 +146,10 @@ update app pins when you want them to track a release.
 ```sh
 # release flow
 # 1. bump the version in theme.toml
-# 2. sanity-check and tag
+# 2. sanity-check and tag (no v prefix)
 just test
-git commit -am "chore: release vX.Y.Z"
-git tag -a vX.Y.Z && git push --follow-tags
+git commit -am "chore: release X.Y.Z"
+git tag -a X.Y.Z && git push --follow-tags
 ```
 
 ## 🧪 Development
