@@ -34,9 +34,17 @@
   <div class="app-shell">
     <header class="topbar">
       {%- block topbar -%}
-        {%- if not config.extra.kohaku_hide_brand -%}
-        <a class="brand" href="/"><span class="brand-name">{{ config.title }}</span></a>
-        {%- endif -%}
+        <a class="brand" href="/">
+          <span class="brand-title">
+            <span class="brand-name">{{ config.title }}</span>
+            {%- if config.extra.kohaku_kanji %}
+            <span class="brand-kanji" lang="ja">{{ config.extra.kohaku_kanji }}</span>
+            {%- endif -%}
+          </span>
+          {%- if config.extra.kohaku_tagline %}
+          <span class="brand-tagline">{{ config.extra.kohaku_tagline }}</span>
+          {%- endif -%}
+        </a>
         {%- if config.extra.kohaku_nav -%}
         <nav class="nav" aria-label="Main">
           {%- for item in config.extra.kohaku_nav %}

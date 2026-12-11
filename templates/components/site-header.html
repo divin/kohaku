@@ -1,27 +1,30 @@
-{# Kohaku site chrome: header with brand, optional nav, and the theme switcher.
-   Nav comes from zola.toml: [extra] kohaku_nav = [{ name = "Status", path = "/status/" }]
-   Set kohaku_hide_brand to drop the brand link (identity then lives in the
-   page's own h1 — the header keeps nav + switcher). #}
+{# Kohaku site chrome: the header carries the site identity —
+   "Title 漢字" (left), optional tagline beneath, optional nav tabs in the
+   middle, and the theme switcher (right).
+
+   Config ([extra] in zola.toml):
+     kohaku_kanji    - the app's Japanese name rendered after the title
+                       (omit for non-Japanese sites, e.g. divingavran)
+     kohaku_tagline  - one-line description under the title
+     kohaku_nav      - [{ name, path }] nav tabs; the active page gets a
+                       small underline via aria-current
+     kohaku_brand_mark - optional inline SVG/img logo before the title
+#}
 <header class="site-header">
-  {%- if not config.extra.kohaku_hide_brand -%}
-  {#- Brand always links to the site root. Do NOT use get_url(path='/'):
-      with base_url = "/" (the self-hosted default) it renders an empty
-      href and the default filter does not apply to empty strings. -#}
   <a class="brand" href="/">
-    {%- block brand -%}
-      {%- if config.extra.kohaku_brand_mark -%}
-        <img class="brand-mark" src="{{ config.extra.kohaku_brand_mark }}" alt="" width="20" height="20">
-      {%- endif -%}
+    {%- if config.extra.kohaku_brand_mark -%}
+    <img class="brand-mark" src="{{ config.extra.kohaku_brand_mark }}" alt="" width="20" height="20">
+    {%- endif -%}
+    <span class="brand-title">
       <span class="brand-name">{{ config.title }}</span>
-      {#- Optional page-level subtitle: set `subtitle` at the top level of a
-          page template ({% set subtitle = "…" %}) — Tera includes see the
-          calling template's context. Blocks inside an include are NOT part
-          of the extends chain, so a per-page subtitle must go through a
-          variable, not a block override. -#}
-      {%- if subtitle %}<span class="subtitle">{{ subtitle }}</span>{% endif -%}
-    {%- endblock brand -%}
+      {%- if config.extra.kohaku_kanji %}
+      <span class="brand-kanji" lang="ja">{{ config.extra.kohaku_kanji }}</span>
+      {%- endif -%}
+    </span>
+    {%- if config.extra.kohaku_tagline %}
+    <span class="brand-tagline">{{ config.extra.kohaku_tagline }}</span>
+    {%- endif -%}
   </a>
-  {%- endif -%}
   {%- if config.extra.kohaku_nav -%}
   <nav class="site-nav" aria-label="Main">
     {%- for item in config.extra.kohaku_nav -%}
