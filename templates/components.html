@@ -1,0 +1,66 @@
+{# Kohaku reusable widget components (Tera v2).
+   Components are registered globally — no imports needed. Call them from
+   any app template with the component tag syntax:
+
+     {{<kohaku.state kind="empty" message="Nothing here yet." />}}
+
+   or with a body (passed as `body`, unescaped):
+
+     {% <kohaku.card title="Hello"> %}<p>Card content…</p>{% </kohaku.card> %}
+
+   Canonical class names live in sass/kohaku/*.scss — keep markup in sync
+   with the demo style guide.
+-#}
+
+{#- Card: surface panel with optional title; body passed as component body. -#}
+{% component kohaku.card(title: string = "") %}
+<article class="card">
+  {%- if title %}<h3 class="card-title">{{title}}</h3>{% endif -%}
+  <div class="card-body">{{body}}</div>
+</article>
+{% endcomponent kohaku.card %}
+
+{#- State panel: kind = loading | empty | error.
+   Plain .state IS the empty state; only loading/error get a modifier class
+   (mirrors _states.scss, which defines just those two variants). -#}
+{% component kohaku.state(kind: string = "empty", message: string = "") %}
+<div class="state{% if kind == "loading" or kind == "error" %} state--{{kind}}{% endif %}">
+  {%- if kind == "loading" %}<span class="visually-hidden">Loading…</span>{% else %}{{message}}{% endif -%}
+</div>
+{% endcomponent kohaku.state %}
+
+{#- Interactive filter chip. `active` toggles the pressed state. -#}
+{% component kohaku.chip(label: string, active: bool = false) %}
+<span class="chip">
+  <button type="button" class="chip-control{% if active %} active{% endif %}" aria-pressed="{{active}}">
+    <span class="chip-label">{{label}}</span>
+  </button>
+</span>
+{% endcomponent kohaku.chip %}
+
+{#- One tab inside a .tabs row. -#}
+{% component kohaku.tab(label: string, href: string = "#", active: bool = false) %}
+<a class="tab{% if active %} tab--active{% endif %}" href="{{href}}" {% if active %}aria-current="page"{% endif %}>{{label}}</a>
+{% endcomponent kohaku.tab %}
+
+{#- Pagination row: prev/next links around a page indicator. -#}
+{% component kohaku.pagination(page: number = 1, total: number = 1, prev_href: string = "", next_href: string = "") %}
+<nav class="pagination" aria-label="Pagination">
+  {%- if prev_href %}<a class="pagination-prev" href="{{prev_href}}">‹ Prev</a>{% else %}<span class="pagination-prev" aria-disabled="true">‹ Prev</span>{% endif -%}
+  <span class="page-indicator">Page {{page}} of {{total}}</span>
+  {%- if next_href %}<a class="pagination-next" href="{{next_href}}">Next ›</a>{% else %}<span class="pagination-next" aria-disabled="true">Next ›</span>{% endif -%}
+</nav>
+{% endcomponent kohaku.pagination %}
+
+{#- Activity grid legend (pair with the .activity-grid markup). -#}
+{% component kohaku.activity_legend(label: string = "Less") %}
+<div class="activity-legend">
+  <span>{{label}}</span>
+  <span class="legend-swatch level-0"></span>
+  <span class="legend-swatch level-1"></span>
+  <span class="legend-swatch level-2"></span>
+  <span class="legend-swatch level-3"></span>
+  <span class="legend-swatch level-4"></span>
+  <span>More</span>
+</div>
+{% endcomponent kohaku.activity_legend %}

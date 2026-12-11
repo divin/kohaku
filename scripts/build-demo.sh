@@ -4,7 +4,7 @@
 set -euo pipefail
 
 demo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../demo" && pwd)"
-sass_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../sass" && pwd)"
+sass_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../sass/kohaku" && pwd)"
 
 # Use the sass binary if present, otherwise fall back to npx.
 if command -v sass >/dev/null 2>&1; then

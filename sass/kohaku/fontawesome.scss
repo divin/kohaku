@@ -1,0 +1,10 @@
+// Kohaku opt-in icon layer (FontAwesome Free).
+//
+// Compiled by Zola to /kohaku/fontawesome.css when the site vendors kohaku
+// as a theme. Link it from the base skeleton (or your own head) when the
+// app needs icons:
+//
+//   <link rel="stylesheet" href="/kohaku/fontawesome.css">
+//
+// Font files are served from the theme's static dir: /fonts/fontawesome/.
+@use "fontawesome_icons";

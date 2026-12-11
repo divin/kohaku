@@ -1,0 +1,118 @@
+// Page chrome: the site header (brand + nav), page header, and footer link
+// styles. These frame the page around main; _base.scss already provides
+// their layout padding, so this file only adds structure and link treatment.
+
+// ---------------------------------------------------------------------------
+// Site header
+// ---------------------------------------------------------------------------
+
+.site-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+
+    // Brand and nav links are chrome, not content: reset the default accent
+    // link color to ink.
+    a {
+        color: var(--ink);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--accent);
+        }
+    }
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 700;
+}
+
+// Inline SVG logo: sized relative to the brand text so the wordmark and
+// mark scale together.
+.brand-mark {
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: text-bottom;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+
+    a {
+        color: var(--muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--ink);
+        }
+
+        // The current page: marked by aria-current or a legacy .active class.
+        &:is([aria-current="page"], .active) {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 0.25em;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Page header
+// ---------------------------------------------------------------------------
+
+.page-header {
+    margin-block-end: var(--space-6);
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.subtitle {
+    margin-top: var(--space-1);
+    font-size: var(--text-md);
+    color: var(--muted);
+}
+
+// ---------------------------------------------------------------------------
+// Site footer
+// ---------------------------------------------------------------------------
+
+.site-footer a {
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--ink);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Theme switcher
+// ---------------------------------------------------------------------------
+
+// Canonical control: label.theme-field > select.theme-switch[data-set-theme].
+// The select inherits the shared control styling from _components.scss; here
+// it is compacted for a place in the chrome and the label stays quiet.
+.theme-field {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--muted);
+}
+
+.theme-switch {
+    width: auto;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-sm);
+}

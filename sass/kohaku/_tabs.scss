@@ -1,0 +1,45 @@
+// Tabs: a horizontal tab row with an active tab. Canonicalized from
+// sagashi. Markup:
+//
+//   <nav class="tabs">
+//     <a class="tab tab--active" href="#overview">Overview</a>
+//     <span class="tabs-separator" aria-hidden="true"></span>
+//     <a class="tab" href="#settings">Settings</a>
+//   </nav>
+
+.tabs {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    padding-block-end: var(--space-2);
+    overflow-x: auto;
+}
+
+.tab {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: var(--text-md);
+    padding-block: var(--space-2);
+    white-space: nowrap;
+
+    &:hover {
+        color: var(--ink);
+    }
+}
+
+// The negative bottom margin lets the 2px accent border overlap the .tabs
+// border so the two lines read as one.
+.tab--active {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+    margin-block-end: -1px;
+}
+
+// Thin vertical separator between tab groups.
+.tabs-separator {
+    width: 1px;
+    align-self: stretch;
+    background: var(--border);
+}

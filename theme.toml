@@ -1,0 +1,9 @@
+name = "kohaku"
+description = "Kohaku (琥珀, amber) — the shared design language for Divin's Zola frontends: warm surfaces, ink text, one ember accent. Tokens, components, and canonical templates for the paper / dusk / coal themes."
+license = "MIT"
+homepage = "https://github.com/divin/kohaku"
+min_version = "0.23.0"
+
+[author]
+name = "Divin Gavran"
+homepage = "https://www.divingavran.com/"

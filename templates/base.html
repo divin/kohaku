@@ -1,0 +1,49 @@
+{#- Kohaku canonical base skeleton.
+    Apps do NOT keep their own base.html; their page templates extend this
+    one and fill the blocks. Site chrome (header/footer) is included by
+    default and can be overridden block-by-block for SPA dashboards.
+
+    Optional config ([extra] in zola.toml):
+      kohaku_default_theme   - "paper" | "dusk" | "coal"  (default: dusk)
+      kohaku_nav             - array of { name, path } for the header nav
+      kohaku_footer_text     - string; defaults to config.title
+      kohaku_fontawesome     - true to also link /kohaku/fontawesome.css
+      kohaku_hide_header     - true to render no site header
+      kohaku_hide_footer     - true to render no site footer
+-#}
+<!doctype html>
+<html lang="{{ lang }}" data-theme="{{ config.extra.kohaku_default_theme | default(value='dusk') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}{{ config.description | default(value=config.title) }}{% endblock description %}">
+  <script>
+    // Pre-paint theme restore: apply the stored Kohaku theme before the
+    // stylesheet renders so a reload never flashes the default theme.
+    try {
+      const stored = localStorage.getItem("kohaku-theme");
+      if (stored) document.documentElement.dataset.theme = stored;
+    } catch {}
+  </script>
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  {%- block favicon %}<link rel="icon" href="{{ get_url(path='favicon.svg', trailing_slash=false) }}">{% endblock favicon %}
+  <link rel="stylesheet" href="/kohaku/kohaku.css">
+  {% if config.extra.kohaku_fontawesome %}<link rel="stylesheet" href="/kohaku/fontawesome.css">{% endif %}
+  {% block head_extra %}{% endblock head_extra %}
+  <script defer src="/scripts/theme-switch.js"></script>
+</head>
+<body>
+  <div class="page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    {% block header %}
+      {% if not config.extra.kohaku_hide_header %}{% include "components/site-header.html" %}{% endif %}
+    {% endblock header %}
+    <main id="main-content">
+      {% block content %}{% endblock content %}
+    </main>
+    {% block footer %}
+      {% if not config.extra.kohaku_hide_footer %}{% include "components/site-footer.html" %}{% endif %}
+    {% endblock footer %}
+  </div>
+</body>
+</html>

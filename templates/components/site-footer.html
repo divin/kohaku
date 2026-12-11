@@ -1,0 +1,7 @@
+{# Kohaku site chrome: footer. Text comes from [extra] kohaku_footer_text,
+   defaulting to the site title. #}
+<footer class="site-footer">
+  {%- block footer_text -%}
+    <p>{{ config.extra.kohaku_footer_text | default(value=config.title) }}</p>
+  {%- endblock footer_text -%}
+</footer>

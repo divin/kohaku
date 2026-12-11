@@ -1,0 +1,91 @@
+// App shell: the SPA dashboard chrome (topbar + bottom nav), the alternative
+// to the site header/footer in _chrome.scss. Canonicalized for hash-routed
+// single-page dashboards (e.g. guai).
+//
+// Put .app-shell on the page wrapper (body or .page) so main gets bottom
+// padding that clears the fixed bottom nav.
+
+// ---------------------------------------------------------------------------
+// Topbar
+// ---------------------------------------------------------------------------
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+// Same link treatment as .site-nav in _chrome.scss.
+.topbar .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+
+    a {
+        color: var(--muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--ink);
+        }
+
+        &:is([aria-current="page"], .active) {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 0.25em;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Bottom nav
+// ---------------------------------------------------------------------------
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    // Extra bottom padding clears the mobile browser's safe area.
+    padding-block: var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom));
+
+    a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-1);
+        font-size: var(--text-sm);
+        color: var(--muted);
+        text-decoration: none;
+
+        &.active {
+            color: var(--accent);
+        }
+    }
+
+    // FontAwesome (or similar) icon glyphs, sized one step above the label.
+    .bi {
+        font-size: var(--text-lg);
+        line-height: 1;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Content clearance
+// ---------------------------------------------------------------------------
+
+// The fixed bottom nav would cover the last content; pad main clear of it.
+.app-shell main {
+    padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom));
+}

@@ -94,17 +94,29 @@ defined once in `sass/_tokens.scss`.
 
 ## Component vocabulary
 
-Small, deliberate set — these projects are landing pages and single-page apps,
-not UI-framework territory:
+A deliberate set — the standardized components every frontend in the family
+shares, shipped with the theme (`templates/` + `sass/kohaku/`), documented
+with canonical markup in the demo style guide:
 
-- **`.button`** — `--primary` (solid ember), `--ghost` (outlined)
-- **`.input`, `.select`, `.textarea`, `.field`** — form controls and their
-  label wrapper
+- **`.button`** — `--primary` (solid ember), `--ghost` (outlined),
+  `--danger` (outlined error)
+- **`.input`, `.select`, `.textarea`, `.field`, `.form-actions`** — form
+  controls, their label wrapper, and the action row
 - **`.card`** + **`.card-title`** — the pane/dashboard-card unit
 - **`.badge`**, **`.alert--error`, `.alert--ok`**
+- **`.site-header`, `.brand`, `.site-nav`, `.site-footer`** — site chrome
+- **`.topbar`, `.bottom-nav`** — SPA app-shell chrome (alternative chrome)
+- **`.theme-field`, `.theme-switch`** — the one canonical theme switcher
+- **`.page-header`, `.eyebrow`, `.subtitle`** — page intros
+- **`.state`** — `--loading`, `--empty`, `--error` result states
+- **`.tabs`, `.tab`, `.tab--active`, `.tabs-separator`** — tab rows
+- **`.chips`, `.chip`, `.chip-control`, `.chip-label`** — filter chips
+- **`.pagination`, `.page-indicator`** — page controls
+- **`.activity-grid`** (+ levels, legend) — the GitHub-style activity grid
 - **`.skip-link`, `.visually-hidden`, `.muted`** — accessibility & text helpers
 
-Anything more specific stays in the project that needs it.
+Anything more specific stays in the project that needs it — but consumes
+these classes and the tokens.
 
 ## Naming rules
 

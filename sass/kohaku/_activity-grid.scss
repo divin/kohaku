@@ -1,0 +1,129 @@
+// GitHub-style contribution grid, extracted from the near-identical koku and
+// tana copies. Markup:
+//
+//   <div class="activity-scroll">
+//     <div class="activity-grid">
+//       <span class="activity-cell activity-level-2"></span>
+//       …one cell per day…
+//     </div>
+//   </div>
+//   <div class="activity-legend">
+//     <span class="legend-swatch level-0"></span> … level-4 …
+//   </div>
+//
+// Local variables: the token scale has no step between 4px (--space-1) and
+// 8px (--space-2) for the 3px grid gap, and no radius smaller than 4px
+// (--radius-sm) for the 2px cells. A 4px gap in a 16px cell grid would
+// swallow a quarter of each cell, so these two raw values are defined
+// locally here rather than forcing a token that does not fit.
+:root {
+    --activity-gap: 3px;
+    --activity-radius: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Grid
+// ---------------------------------------------------------------------------
+
+.activity-scroll {
+    overflow-x: auto;
+    padding-block-end: var(--space-2);
+}
+
+.activity-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, var(--space-4));
+    gap: var(--activity-gap);
+}
+
+.activity-cell {
+    width: var(--space-4);
+    height: var(--space-4);
+    border-radius: var(--activity-radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+// ---------------------------------------------------------------------------
+// Levels
+// ---------------------------------------------------------------------------
+
+// Increasing accent presence; level 0 stays at the plain surface.
+.activity-level-0 {
+    background: var(--surface);
+}
+
+.activity-level-1 {
+    background: color-mix(in srgb, var(--accent) 35%, var(--surface));
+}
+
+.activity-level-2 {
+    background: color-mix(in srgb, var(--accent) 60%, var(--surface));
+}
+
+.activity-level-3 {
+    background: color-mix(in srgb, var(--accent) 85%, var(--surface));
+}
+
+.activity-level-4 {
+    background: var(--accent);
+}
+
+// Leveled cells get an accent-tinted border so they separate from the
+// plain surface.
+.activity-cell:is(.activity-level-1, .activity-level-2, .activity-level-3, .activity-level-4) {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
+// ---------------------------------------------------------------------------
+// Legend
+// ---------------------------------------------------------------------------
+
+.activity-legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--muted);
+    margin-block-start: var(--space-2);
+}
+
+// Same size and radius as the grid cells so the legend is a true key.
+.legend-swatch {
+    width: var(--space-4);
+    height: var(--space-4);
+    border-radius: var(--activity-radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.legend-swatch.level-1 {
+    background: color-mix(in srgb, var(--accent) 35%, var(--surface));
+}
+
+.legend-swatch.level-2 {
+    background: color-mix(in srgb, var(--accent) 60%, var(--surface));
+}
+
+.legend-swatch.level-3 {
+    background: color-mix(in srgb, var(--accent) 85%, var(--surface));
+}
+
+.legend-swatch.level-4 {
+    background: var(--accent);
+}
+
+.legend-swatch:is(.level-1, .level-2, .level-3, .level-4) {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
+// ---------------------------------------------------------------------------
+// Labels
+// ---------------------------------------------------------------------------
+
+.activity-month-label,
+.activity-day-label {
+    font-size: var(--text-sm);
+    color: var(--muted);
+}

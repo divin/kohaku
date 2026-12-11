@@ -1,0 +1,50 @@
+// Pagination: a simple centered page control. Canonicalized from tana.
+// Markup:
+//
+//   <nav class="pagination">
+//     <a href="?page=1">Prev</a>
+//     <span class="page-indicator">Page 2 of 10</span>
+//     <a href="?page=3">Next</a>
+//   </nav>
+//
+// When there is no prev/next target, the macro emits a disabled span with
+// aria-disabled instead of a link, so spans are styled too.
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-6);
+
+    a,
+    button,
+    .pagination-prev,
+    .pagination-next {
+        padding: var(--space-1) var(--space-3);
+        background: var(--surface);
+        border: 1px solid var(--control-border);
+        border-radius: var(--radius-md);
+        color: var(--ink);
+        text-decoration: none;
+        font: inherit;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--control-hover);
+        }
+
+        // Disabled: marked by the disabled attribute or aria-disabled.
+        &:disabled,
+        &[aria-disabled="true"] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.page-indicator {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--muted);
+}

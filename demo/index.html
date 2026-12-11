@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="dusk">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Kohaku — design tokens &amp; components</title>
+        <title>Kohaku — living style guide</title>
         <script>
             // Pre-paint theme restore: apply the stored theme before the
             // stylesheet renders so a reload never flashes the default.
@@ -13,191 +13,356 @@
             } catch {}
         </script>
         <link rel="stylesheet" href="kohaku.css" />
-        <style>
-            /* Demo-only chrome (theme switcher). Not part of the library. */
-            .demo-theme-switcher {
-                position: fixed;
-                right: 1rem;
-                top: 1rem;
-                z-index: 10;
-                display: flex;
-                gap: 0.25rem;
-            }
-            .demo-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-                gap: var(--space-5);
-            }
-            .swatch-row {
-                display: flex;
-                align-items: center;
-                gap: var(--space-3);
-            }
-            .swatch {
-                width: 2.5rem;
-                height: 2.5rem;
-                border-radius: var(--radius-md);
-                border: 1px solid var(--border);
-                flex-shrink: 0;
-            }
-            .swatch code {
-                font-size: var(--text-xs);
-            }
-            .demo-theme-switcher button[aria-pressed="true"] {
-                background: var(--accent-soft);
-                border-color: var(--accent);
-            }
-        </style>
     </head>
     <body>
         <div class="page">
             <a class="skip-link" href="#main-content">Skip to main content</a>
 
             <header class="site-header">
-                <h1>Kohaku <span class="badge">琥珀 · amber</span></h1>
-                <p class="muted">
-                    Shared design tokens &amp; component patterns — warm
-                    surfaces, ink text, one ember accent.
-                </p>
+                <a class="brand" href="#main-content">
+                    <svg
+                        class="brand-mark"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            fill="currentColor"
+                            d="M8 1 15 8 8 15 1 8Z"
+                        />
+                    </svg>
+                    <span class="brand-name">Kohaku</span>
+                </a>
+                <nav class="site-nav" aria-label="Sections">
+                    <a href="#buttons" aria-current="page">Buttons</a>
+                    <a href="#forms">Forms</a>
+                    <a href="#tabs">Tabs</a>
+                    <a href="#states">States</a>
+                    <a href="#activity">Activity</a>
+                </nav>
+                <label class="theme-field">
+                    <span class="visually-hidden">Theme</span>
+                    <select
+                        class="theme-switch"
+                        data-set-theme
+                        aria-label="Theme"
+                    >
+                        <option value="paper">Paper</option>
+                        <option value="dusk">Dusk</option>
+                        <option value="coal">Coal</option>
+                    </select>
+                </label>
             </header>
 
             <main id="main-content">
-                <section aria-labelledby="themes-heading">
-                    <h2 id="themes-heading">Themes</h2>
-                    <p class="muted">
-                        Three standard themes on
-                        <code>&lt;html data-theme&gt;</code>. Try the switcher
-                        in the corner — every element below reacts.
+                <div class="page-header">
+                    <p class="eyebrow">Style guide</p>
+                    <h1>Kohaku</h1>
+                    <p class="subtitle">
+                        The living style guide. Every component below is built
+                        from kohaku tokens only, so it is theme-aware: use the
+                        switcher in the header to see each one react across
+                        paper, dusk, and coal.
+                    </p>
+                </div>
+
+                <section aria-labelledby="buttons-heading">
+                    <h2 id="buttons-heading">Buttons</h2>
+                    <p>
+                        <button class="button button--primary" type="button">
+                            Primary
+                        </button>
+                        <button class="button button--ghost" type="button">
+                            Ghost
+                        </button>
+                        <button class="button button--danger" type="button">
+                            Danger
+                        </button>
+                        <button
+                            class="button button--primary"
+                            type="button"
+                            disabled
+                        >
+                            Disabled
+                        </button>
                     </p>
                 </section>
 
-                <section aria-labelledby="tokens-heading">
-                    <h2 id="tokens-heading">Tokens</h2>
-                    <div class="demo-grid">
-                        <div class="card">
-                            <h3 class="card-title">Surfaces</h3>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--bg)"></div>
-                                <code>--bg</code>
-                            </div>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--surface)"></div>
-                                <code>--surface</code>
-                            </div>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--border)"></div>
-                                <code>--border</code>
-                            </div>
+                <section aria-labelledby="forms-heading">
+                    <h2 id="forms-heading">Form controls</h2>
+                    <form>
+                        <label class="field">
+                            Name
+                            <input
+                                class="input"
+                                type="text"
+                                placeholder="Placeholder…"
+                            />
+                        </label>
+                        <label class="field">
+                            Region
+                            <select class="select">
+                                <option>Option one</option>
+                                <option>Option two</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            Notes
+                            <textarea
+                                class="textarea"
+                                placeholder="Type here…"
+                            ></textarea>
+                        </label>
+                        <div class="form-actions">
+                            <button
+                                class="button button--ghost"
+                                type="button"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                class="button button--primary"
+                                type="submit"
+                            >
+                                Save
+                            </button>
                         </div>
-                        <div class="card">
-                            <h3 class="card-title">Ink</h3>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--ink)"></div>
-                                <code>--ink</code>
-                            </div>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--muted)"></div>
-                                <code>--muted</code>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <h3 class="card-title">Ember</h3>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--accent)"></div>
-                                <code>--accent</code>
-                            </div>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--accent-hover)"></div>
-                                <code>--accent-hover</code>
-                            </div>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--accent-soft)"></div>
-                                <code>--accent-soft</code>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <h3 class="card-title">Status</h3>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--ok)"></div>
-                                <code>--ok</code>
-                            </div>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--error)"></div>
-                                <code>--error</code>
-                            </div>
-                            <div class="swatch-row">
-                                <div class="swatch" style="background: var(--warn)"></div>
-                                <code>--warn</code>
-                            </div>
-                        </div>
+                    </form>
+                </section>
+
+                <section aria-labelledby="theme-switcher-heading">
+                    <h2 id="theme-switcher-heading">Theme switcher</h2>
+                    <p>
+                        The canonical switcher is live in the header above:
+                        <code>label.theme-field</code> wrapping a
+                        <code>select.theme-switch[data-set-theme]</code> with
+                        paper / dusk / coal options, wired by
+                        <code>theme-switch.js</code> with a pre-paint restore
+                        snippet in <code>&lt;head&gt;</code>.
+                    </p>
+                </section>
+
+                <section aria-labelledby="cards-heading">
+                    <h2 id="cards-heading">Cards</h2>
+                    <div class="card">
+                        <h3 class="card-title">Card title</h3>
+                        <p>
+                            Cards are surface-backed panes for grouping related
+                            content. They carry a display-font title in the
+                            accent color and a consistent internal rhythm.
+                        </p>
+                        <p class="muted">
+                            Secondary text inside a card uses the muted color.
+                        </p>
                     </div>
                 </section>
 
-                <section aria-labelledby="components-heading">
-                    <h2 id="components-heading">Components</h2>
-                    <div class="demo-grid">
-                        <div class="card">
-                            <h3 class="card-title">Buttons</h3>
-                            <button class="button button--primary" type="button">
-                                Primary
+                <section aria-labelledby="badges-heading">
+                    <h2 id="badges-heading">Badges</h2>
+                    <p>
+                        <span class="badge">New</span>
+                        <span class="badge">Beta</span>
+                        <span class="badge">12</span>
+                    </p>
+                    <p class="muted">
+                        One badge style: an accent-soft pill. Status
+                        alerting uses <code>.alert</code> variants instead.
+                    </p>
+                </section>
+
+                <section aria-labelledby="tabs-heading">
+                    <h2 id="tabs-heading">Tabs</h2>
+                    <nav class="tabs">
+                        <a class="tab tab--active" href="#tabs">Overview</a>
+                        <a class="tab" href="#tabs">History</a>
+                        <span class="tabs-separator" aria-hidden="true"></span>
+                        <a class="tab" href="#tabs">Settings</a>
+                    </nav>
+                </section>
+
+                <section aria-labelledby="chips-heading">
+                    <h2 id="chips-heading">Chips</h2>
+                    <div class="chips" role="group" aria-label="Filters">
+                        <span class="chip">
+                            <button
+                                class="chip-control"
+                                type="button"
+                                aria-pressed="true"
+                            >
+                                <span class="chip-label">Active</span>
                             </button>
-                            <button class="button button--ghost" type="button">
-                                Ghost
+                        </span>
+                        <span class="chip">
+                            <button
+                                class="chip-control"
+                                type="button"
+                                aria-pressed="false"
+                            >
+                                <span class="chip-label">Archived</span>
                             </button>
-                            <button class="button button--primary" type="button" disabled>
-                                Disabled
+                        </span>
+                        <span class="chip">
+                            <button
+                                class="chip-control"
+                                type="button"
+                                aria-pressed="false"
+                            >
+                                <span class="chip-label">Draft</span>
                             </button>
-                        </div>
-                        <div class="card">
-                            <h3 class="card-title">Fields</h3>
-                            <label class="field">
-                                Text
-                                <input class="input" type="text" placeholder="Placeholder…" />
-                            </label>
-                            <label class="field">
-                                Select
-                                <select class="select">
-                                    <option>Option one</option>
-                                    <option>Option two</option>
-                                </select>
-                            </label>
-                            <label class="field">
-                                Textarea
-                                <textarea class="textarea" placeholder="Type here…"></textarea>
-                            </label>
-                        </div>
-                        <div class="card">
-                            <h3 class="card-title">Badges &amp; alerts</h3>
-                            <p>
-                                <span class="badge">badge</span>
-                            </p>
-                            <p class="alert alert--error">Something went wrong.</p>
-                            <p class="alert alert--ok">All good.</p>
-                        </div>
-                        <div class="card">
-                            <h3 class="card-title">Type</h3>
-                            <p style="font-family: var(--font-serif); font-size: var(--text-lg)">
-                                Serif display (tenkatsu mode)
-                            </p>
-                            <p>The quick brown fox jumps over the lazy dog.</p>
-                            <p class="muted">Muted secondary text.</p>
+                        </span>
+                    </div>
+                </section>
+
+                <section aria-labelledby="states-heading">
+                    <h2 id="states-heading">States</h2>
+                    <div class="state state--loading">Loading…</div>
+                    <div class="state">Nothing to show</div>
+                    <div class="state state--error">Something went wrong</div>
+                </section>
+
+                <section aria-labelledby="pagination-heading">
+                    <h2 id="pagination-heading">Pagination</h2>
+                    <nav class="pagination" aria-label="Pages">
+                        <a
+                            class="pagination-prev"
+                            href="#pagination"
+                            >Prev</a
+                        >
+                        <span class="page-indicator">Page 2 of 10</span>
+                        <span
+                            class="pagination-next"
+                            aria-disabled="true"
+                            >Next</span
+                        >
+                    </nav>
+                </section>
+
+                <section aria-labelledby="activity-heading">
+                    <h2 id="activity-heading">Activity grid</h2>
+                    <div class="activity-scroll">
+                        <p class="activity-month-label">
+                            October · November · December 2025
+                        </p>
+                        <div class="activity-grid" aria-label="Daily activity">
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-4"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-4"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-4"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-4"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-4"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-4"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-3"></span>
+                            <span class="activity-cell activity-level-2"></span>
+                            <span class="activity-cell activity-level-1"></span>
+                            <span class="activity-cell activity-level-0"></span>
                         </div>
                     </div>
+                    <div class="activity-legend">
+                        <span>Less</span>
+                        <span class="legend-swatch level-0"></span>
+                        <span class="legend-swatch level-1"></span>
+                        <span class="legend-swatch level-2"></span>
+                        <span class="legend-swatch level-3"></span>
+                        <span class="legend-swatch level-4"></span>
+                        <span>More</span>
+                    </div>
+                </section>
+
+                <section aria-labelledby="utilities-heading">
+                    <h2 id="utilities-heading">Utilities</h2>
+                    <p class="muted">
+                        Muted text for secondary information that should sit
+                        below the main ink color in the hierarchy.
+                    </p>
+                    <p>
+                        This sentence contains
+                        <span class="visually-hidden"
+                            >text hidden from sight but read by screen
+                            readers</span
+                        >
+                        for assistive technology.
+                    </p>
                 </section>
             </main>
 
             <footer class="site-footer">
-                Kohaku design library · vendored into each project's
-                <code>sass/</code>
+                Kohaku design library · living style guide · paper / dusk /
+                coal
             </footer>
         </div>
 
-        <div class="demo-theme-switcher" role="group" aria-label="Theme">
-            <button class="button button--ghost" data-set-theme="paper" type="button">Paper</button>
-            <button class="button button--ghost" data-set-theme="dusk" type="button">Dusk</button>
-            <button class="button button--ghost" data-set-theme="coal" type="button">Coal</button>
-        </div>
-
-        <script src="../scripts/theme-switch.js"></script>
+        <script src="/static/scripts/theme-switch.js" defer></script>
     </body>
 </html>

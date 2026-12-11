@@ -1,0 +1,20 @@
+{# Kohaku site chrome: header with brand, optional nav, and the theme switcher.
+   Nav comes from zola.toml: [extra] kohaku_nav = [{ name = "Status", path = "/status/" }] #}
+<header class="site-header">
+  <a class="brand" href="{{ get_url(path='/', trailing_slash=false) | default(value='/') }}">
+    {%- block brand -%}
+      {%- if config.extra.kohaku_brand_mark -%}
+        <img class="brand-mark" src="{{ config.extra.kohaku_brand_mark }}" alt="" width="20" height="20">
+      {%- endif -%}
+      <span class="brand-name">{{ config.title }}</span>
+    {%- endblock brand -%}
+  </a>
+  {%- if config.extra.kohaku_nav -%}
+  <nav class="site-nav" aria-label="Main">
+    {%- for item in config.extra.kohaku_nav -%}
+    <a href="{{ item.path | default(value=item.url) }}">{{ item.name }}</a>
+    {%- endfor -%}
+  </nav>
+  {%- endif -%}
+  {% include "components/theme-switch.html" %}
+</header>
