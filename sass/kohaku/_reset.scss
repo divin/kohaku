@@ -23,6 +23,13 @@ select {
     color: inherit;
 }
 
+// The UA stylesheet's [hidden] { display: none } loses to any author
+// display declaration (e.g. .state { display: flex }), so a component
+// toggled via the hidden attribute would stay visible. Guard it.
+[hidden] {
+    display: none !important;
+}
+
 button {
     cursor: pointer;
 }
