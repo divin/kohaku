@@ -35,6 +35,10 @@
     grid-auto-flow: column;
     grid-template-rows: repeat(7, var(--space-4));
     gap: var(--activity-gap);
+    // Implicit auto-sized columns would otherwise stretch to fill the
+    // container (justify-content: normal behaves as stretch in grid); the
+    // week columns must pack tightly to the left instead.
+    justify-content: start;
 }
 
 .activity-cell {
