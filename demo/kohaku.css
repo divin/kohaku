@@ -564,9 +564,6 @@ section[id] {
   margin-inline: var(--space-2);
   color: var(--muted);
 }
-.site-footer .footer-note {
-  margin-block-start: var(--space-1);
-}
 .site-footer a {
   color: var(--muted);
   text-decoration: none;

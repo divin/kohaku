@@ -62,7 +62,6 @@ compile_sass = true   # only needed if the project ships its own sass/
 [extra]
 kohaku_default_theme = "dusk"            # paper | dusk | coal
 kohaku_nav = [{ name = "Status", path = "/status/" }]
-kohaku_footer_text = "my app"
 # kohaku_fontawesome = true              # opt-in icon layer
 ```
 
