@@ -482,18 +482,12 @@ section[id] {
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-2);
+  font-size: var(--text-lg);
 }
 
 .brand-kanji {
   font-weight: 700;
   color: var(--accent);
-}
-
-.brand-tagline {
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: 400;
-  color: var(--muted);
 }
 
 .brand-mark {
@@ -540,6 +534,15 @@ section[id] {
   color: var(--muted);
 }
 
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+.site-footer .footer-made {
+  margin-inline-start: auto;
+}
 .site-footer a {
   color: var(--muted);
   text-decoration: none;

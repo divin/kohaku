@@ -1,7 +1,10 @@
-{# Kohaku site chrome: footer. Text comes from [extra] kohaku_footer_text,
-   defaulting to the site title. #}
+{# Kohaku site chrome: footer. Layout: tagline (from kohaku_tagline) and
+   the maker credit right; kohaku_footer_text adds an optional app note
+   (privacy line, browser-engine hint, …). #}
 <footer class="site-footer">
-  {%- block footer_text -%}
-    <p>{{ config.extra.kohaku_footer_text | default(value=config.title) }}</p>
-  {%- endblock footer_text -%}
+  <p class="footer-tagline">{{ config.extra.kohaku_tagline | default(value=config.title) }}</p>
+  {%- if config.extra.kohaku_footer_text %}
+  <p class="footer-note">{{ config.extra.kohaku_footer_text }}</p>
+  {%- endif %}
+  <p class="footer-made">made by <a href="https://github.com/divin">Divin</a></p>
 </footer>

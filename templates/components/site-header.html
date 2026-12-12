@@ -5,7 +5,6 @@
    Config ([extra] in zola.toml):
      kohaku_kanji    - the app's Japanese name rendered after the title
                        (omit for non-Japanese sites, e.g. divingavran)
-     kohaku_tagline  - one-line description under the title
      kohaku_nav      - [{ name, path }] nav tabs; the active page gets a
                        small underline via aria-current
      kohaku_brand_mark - optional inline SVG/img logo before the title
@@ -21,9 +20,6 @@
       <span class="brand-kanji" lang="ja">{{ config.extra.kohaku_kanji }}</span>
       {%- endif -%}
     </span>
-    {%- if config.extra.kohaku_tagline %}
-    <span class="brand-tagline">{{ config.extra.kohaku_tagline }}</span>
-    {%- endif -%}
   </a>
   {%- if config.extra.kohaku_nav -%}
   <nav class="site-nav" aria-label="Main">
