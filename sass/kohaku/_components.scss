@@ -14,10 +14,21 @@
     justify-content: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
-    border: 1px solid transparent;
+    border: 1px solid var(--control-border);
     border-radius: var(--radius-md);
     font-weight: 600;
     text-decoration: none;
+
+    // The unmodified button is a neutral action: without an explicit
+    // surface the browser's light buttonface shows through the reset and
+    // destroys the contrast on dark themes.
+    background: var(--surface);
+    color: var(--ink);
+
+    &:hover {
+        background: var(--control-hover);
+        text-decoration: none;
+    }
 
     // Solid ember: the primary action on any page.
     &--primary {
