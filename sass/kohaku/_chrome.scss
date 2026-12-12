@@ -147,15 +147,17 @@ section[id] {
 // Site footer
 // ---------------------------------------------------------------------------
 
-// One row: tagline (and optional app note) left, maker credit far right.
+// Centered: "tagline · made by Divin", optional app note below.
 .site-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-4);
+    text-align: center;
 
-    .footer-made {
-        margin-inline-start: auto;
+    .footer-sep {
+        margin-inline: var(--space-2);
+        color: var(--muted);
+    }
+
+    .footer-note {
+        margin-block-start: var(--space-1);
     }
 
     a {
