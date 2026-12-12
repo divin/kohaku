@@ -1,12 +1,12 @@
 {# Kohaku site chrome: footer. One centered line: the tagline
-   (kohaku_tagline), a middot separator, and the maker credit. Apps with
+   (kohaku_tagline), a vertical-bar separator, and the maker credit. Apps with
    genuinely extra info (privacy note, browser-engine hint) keep it as a
    second centered line via kohaku_footer_text. #}
 <footer class="site-footer">
   <p class="footer-line">
     {{ config.extra.kohaku_tagline | default(value=config.title) }}
-    <span class="footer-sep" aria-hidden="true">&middot;</span>
-    made by <a href="https://github.com/divin">Divin</a>
+    <span class="footer-sep" aria-hidden="true">|</span>
+    Made by <a href="https://github.com/divin">Divin</a>
   </p>
   {%- if config.extra.kohaku_footer_text %}
   <p class="footer-note">{{ config.extra.kohaku_footer_text }}</p>
