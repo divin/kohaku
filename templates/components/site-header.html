@@ -9,7 +9,7 @@
                        small underline via aria-current
      kohaku_brand_mark - optional inline SVG/img logo before the title
 #}
-<header class="site-header">
+<header class="site-header{% if not config.extra.kohaku_nav %} site-header--plain{% endif %}">
   <a class="brand" href="/">
     {%- if config.extra.kohaku_brand_mark -%}
     <img class="brand-mark" src="{{ config.extra.kohaku_brand_mark }}" alt="" width="20" height="20">

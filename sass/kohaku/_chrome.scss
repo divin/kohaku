@@ -7,10 +7,38 @@
 // ---------------------------------------------------------------------------
 
 .site-header {
-    display: flex;
+    // Grid with 1fr side columns truly centers the nav tabs between brand
+    // and switcher (flex auto margins only center within the leftover
+    // space, which is skewed when the two ends differ in width).
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    flex-wrap: wrap;
     gap: var(--space-4);
+
+    > .brand { grid-column: 1; }
+    > .site-nav { grid-column: 2; }
+    > .theme-field {
+        grid-column: 3;
+        justify-self: end;
+    }
+
+    // Without nav tabs: brand left, switcher right.
+    &.site-header--plain {
+        grid-template-columns: auto 1fr;
+
+        > .theme-field { grid-column: 2; }
+    }
+
+    // Narrow screens: tabs drop to their own row, left-aligned.
+    @media (max-width: 48rem) {
+        grid-template-columns: auto 1fr;
+
+        > .site-nav {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            justify-self: start;
+        }
+    }
 
     // Brand and nav links are chrome, not content: reset the default accent
     // link color to ink.
@@ -21,11 +49,6 @@
         &:hover {
             color: var(--accent);
         }
-    }
-
-    // Nav tabs center between the brand and the far-end switcher.
-    .site-nav {
-        margin-inline: auto;
     }
 
     .theme-field {

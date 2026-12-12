@@ -32,7 +32,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
+    <header class="topbar{% if not config.extra.kohaku_nav %} topbar--plain{% endif %}">
       {%- block topbar -%}
         <a class="brand" href="/">
           <span class="brand-title">
